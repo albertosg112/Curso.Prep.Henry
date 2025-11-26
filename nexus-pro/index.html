@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PRO :: Architect Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="circuit-grid"></div>
+    <div class="energy-pulse"></div>
+
+    <div class="console-container">
+
+        <div class="control-panel">
+            <div class="hardware-box" id="hardware-stats">
+                Sistema: Esperando análisis...
+            </div>
+            <button id="scan-btn" class="scan-btn">🖥️ Analizar Mi PC</button>
+
+            <select id="model-selector" class="model-selector">
+                <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (Rápido - Defecto)</option>
+                <option value="TinyLlama-1.1B-Chat-v1.0-q4f16_1-MLC">TinyLlama 1.1B (Ultra Ligero)</option>
+                <option value="gemma-2b-it-q4f16_1-MLC">Google Gemma 2B (Equilibrado)</option>
+                <option value="Llama-3-8B-Instruct-q4f32_1-MLC">Llama 3 8B (Requiere GPU Potente)</option>
+            </select>
+        </div>
+
+        <img id="avatar-image" src="orquestador.jpg" alt="Avatar Orquestador" onerror="this.src='https://via.placeholder.com/200/000000/00F3FF?text=IMAGEN+NO+ENCONTRADA'">
+
+        <div id="estado">Sistema en espera. Seleccione modelo e inicie.</div>
+        <div id="progress-container"><div id="progress-bar"></div></div>
+
+        <textarea id="pregunta" placeholder="Introduzca comando de orquestación..."></textarea>
+
+        <div class="action-buttons">
+            <button id="btn-load" class="main-btn">1. Cargar / Descargar Modelo</button>
+            <button id="btn-ask" class="main-btn" disabled>2. Ejecutar Consulta</button>
+        </div>
+
+        <div id="respuesta">Waiting for input...</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
